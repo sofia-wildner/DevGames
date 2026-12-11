@@ -1,0 +1,217 @@
+<!DOCTYPE html> <!-- tipo do documento -->
+<html lang="pt-BR"> <!-- idioma -->
+
+<head> 
+    <!-- Configura os caracteres e a adaptação da página às telas. -->
+    <meta charset="UTF-8"> <!-- caracteres especiais-formato -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Título exibido na aba do navegador. -->
+    <title>Dev Games</title>
+
+    <!-- Conecta o HTML ao arquivo CSS. -->
+     <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- CABEÇALHO: apresenta identidade do site -->
+    <header>
+        <h1>🎮 DEV GAMES DA 262N</h1>
+        <p>Seu próximo nível começa aqui.</p>
+        <small>Senac São Leopoldo | Tecnologia</small>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+        <main>
+
+        <h2> Jogos no precinho para você! 🚀</h2>
+
+        <!-- CATÁLOGO: agrupar os produtos da loja -->
+         <section class="catalogo">
+
+            <!-- 
+                Cada article representa um produto.
+                class: permite aplicar o estilo CSS.
+                src: indica o caminho da imagem.
+                alt: descreve a imagem.
+                onclick: executa uma função JS ao clicar.
+                id: Identifica um elemento único no HTML.
+            -->
+
+            <!-- Produto 1: Índice 0 -->
+             <article class="produto">
+
+                <img src="imagens/Detetive.jpg" alt="Jogo Detetive">
+                <h3> Detetive </h3>
+                <p class="preco"> R$ 85,99 </p>
+
+                <!-- Controles para alterar a quantidade do produto -->
+                <div class="quantidade">
+
+                    <!-- Remove uma unidade do jogo -->
+                    <button onclick="removerJogo(0)">-</button>
+
+                    <!-- Quantidade aualizada pelo JS -->
+                    <span id="qtd0">0</span>
+
+                    <!-- Adciona uma unidade do jogo -->
+                    <button onclick="adicionarJogo(0)">+</button>  
+
+                </div>
+             </article>
+             <!-- TERMINOU produto 1 -->
+
+            <!-- Produto 2: Índice 1 -->
+             <article class="produto">
+
+                <img src="imagens/Monopoly.jpg" alt="Jogo Monopoly">
+                <h3> Monopoly </h3>
+                <p class="preco"> R$ 199,99 </p>
+                <!-- Controles para alterar a quantidade do produto -->
+                <div class="quantidade">
+                 <!-- Remove uma unidade do jogo -->
+                  <button onclick="removerJogo(1)">-</button>
+                  <!-- Quantidade aualizada pelo JS -->
+                   <span id="qtd0">0</span>
+                   <!-- Adciona uma unidade do jogo -->
+                    <button onclick="adicionarJogo(1)">+</button>   
+                </div>
+
+             </article>
+             <!-- TERMINOU produto 2 -->
+
+             <!-- Produto 3: Índice 2 -->
+             <article class="produto">
+
+                <img src="imagens/Monster high.jpg" alt="Jogo Monster high">
+                <h3> Monster high </h3>
+                <p class="preco"> R$ 299,99 </p>
+                <!-- Controles para alterar a quantidade do produto -->
+                <div class="quantidade">
+                 <!-- Remove uma unidade do jogo -->
+                  <button onclick="removerJogo(2)">-</button>
+                  <!-- Quantidade aualizada pelo JS -->
+                   <span id="qtd0">0</span>
+                   <!-- Adciona uma unidade do jogo -->
+                    <button onclick="adicionarJogo(2)">+</button>   
+                </div>
+
+             </article>
+             <!-- TERMINOU produto 3 -->
+
+             <!-- Produto 4: Índice 3 -->
+             <article class="produto">
+
+                <img src="imagens/Pokemon.jpg" alt="Jogo Pokemon">
+                <h3> Pokemon </h3>
+                <p class="preco"> R$ 349,99 </p>
+                <!-- Controles para alterar a quantidade do produto -->
+                <div class="quantidade">
+                 <!-- Remove uma unidade do jogo -->
+                  <button onclick="removerJogo(3)">-</button>
+                  <!-- Quantidade aualizada pelo JS -->
+                   <span id="qtd0">0</span>
+                   <!-- Adciona uma unidade do jogo -->
+                    <button onclick="adicionarJogo(3)">+</button>   
+                </div>
+
+             </article>
+             <!-- TERMINOU produto 4 -->
+
+             <!-- Produto 5: Índice 4 -->
+             <article class="produto">
+
+                <img src="imagens/Zelda.jpg" alt="Jogo Zelda">
+                <h3> Zelda </h3>
+                <p class="preco"> R$ 299,99 </p>
+                <!-- Controles para alterar a quantidade do produto -->
+                <div class="quantidade">
+                 <!-- Remove uma unidade do jogo -->
+                  <button onclick="removerJogo(4)">-</button>
+                  <!-- Quantidade aualizada pelo JS -->
+                   <span id="qtd4">0</span>
+                   <!-- Adciona uma unidade do jogo -->
+                    <button onclick="adicionarJogo(4)">+</button>   
+                </div>
+
+             </article>
+
+             <!-- PRODUTO 6 - Índice 5 -->
+            <article class="produto">
+
+                <img src="imagens/last.webp" alt="The Last of Us Part I">
+                <h3>The Last of Us Part I</h3>
+                <p class="preco">R$ 199,90</p>
+
+                <div class="quantidade">
+                    <button onclick="removerJogo(5)">−</button>
+                    <span id="qtd5">0</span>
+                    <button onclick="adicionarJogo(5)">+</button>
+                </div>
+
+            </article>
+             
+         </section>
+        <!-- CARRINHOS DE COMPRAS -->
+         <section class="carrinho" >
+
+            <h2>🛒 Carrinho de compras </h2>
+
+            <!-- Lista preenchida pelo js com os jogos selecionados -->
+             <ul id="lista"></ul>
+
+            <!-- Campo para digitar o cupum de desconto-->
+            <label for="cupom"> Cupom promocional (DEV10)</label>
+
+            <!-- oniput executa a função sempre que o usuário digita-->
+               <input
+               id="cupom"
+               type="text"
+               oninput="atualizarTela()"
+               placeholder="Digite o cupom "
+               >
+
+               <!-- Exibe a mensagem de validação do cupom -->
+                <p id="avisoCupom"></p>
+
+               <!-- Seleção da forma de pagamento -->
+                <label for="pagamento"> Forma de pagamento </label>
+
+               <!-- ONCHANGE EXECUTA A FUNÇÃO QUANDO A OPÇÃO É ALTERADA -->
+               <select id="pagamento" onchange="atualizarTela()">
+                    <option valure="pix">PIX (5% de desconto)</option>
+                    <option valure="credito">Cartão de Crédito</option>
+                    <option valure="débito">Cartão de Débito</option>
+               </select>
+
+                  <!-- Valores calculados e atualizados pelo JS -->
+                   <p> Subtotal: <strong id="sutotal"></strong></p>
+                   <p> Desconto: <strong id="desconto"></strong></p>
+                   <p class="total"> Total: <strong id="total"></strong></p>
+
+                   <!-- Executa a função para finalizar a compra -->
+                    <button onclick="finalizarCompra()">
+                        Finalizar compra
+                    </button>
+
+                    <!-- Executa a função responsável por zerar o carrinho -->
+                    <button class="secundario" onclick="limparCarrinho()">
+                        Limpar carrinho
+                    </button>
+
+                    <!-- Exibe mensagens de sucesso ou erro. -->
+                    <p id="mensagem" role="status"></p>
+                    
+         </section>
+     </main>
+
+        <!-- RODAPÉ: informações complementares do site. -->
+        <footer>
+         Projeto educacional • Preços fictícios • Sem vendas reais
+        </footer>
+
+      <!-- Conecta o HTML ao JavaScript responsável pela lógica do sistema. -->
+      <script src="script.js"></script>
+
+</body>
+</html>
